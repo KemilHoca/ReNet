@@ -25,5 +25,5 @@ secrets.json
 Thumbs.db
 *.log
 
-# Belgeler ve sunum (docs/logo daha önce eklendiği için takip edilmeye devam eder)
-docs/
+# Sunum yalnızca bilgisayarda durur
+docs/sunum/
