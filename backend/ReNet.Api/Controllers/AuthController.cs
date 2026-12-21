@@ -23,7 +23,7 @@ public class AuthController : ControllerBase
     }
 
     /// <summary>Yönetici girişi yapar ve HttpOnly oturum çerezi oluşturur.</summary>
-    [HttpPost("login")]
+    [HttpPost("postLogin")]
     [AllowAnonymous]
     [ProducesResponseType<CurrentUserDto>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
@@ -41,7 +41,7 @@ public class AuthController : ControllerBase
     }
 
     /// <summary>Oturumu kapatır.</summary>
-    [HttpPost("logout")]
+    [HttpPost("postLogout")]
     [ProducesResponseType(204)]
     public async Task<IActionResult> Logout()
     {
@@ -50,7 +50,7 @@ public class AuthController : ControllerBase
     }
 
     /// <summary>Giriş yapan yöneticiyi döndürür.</summary>
-    [HttpGet("me")]
+    [HttpGet("getMe")]
     [ProducesResponseType<CurrentUserDto>(200)]
     [ProducesResponseType<ErrorResponse>(401)]
     public ActionResult<CurrentUserDto> GetCurrentUser()
@@ -63,7 +63,7 @@ public class AuthController : ControllerBase
     }
 
     /// <summary>Yönetici şifresini değiştirir. İlk girişten sonra zorunludur.</summary>
-    [HttpPost("change-password")]
+    [HttpPost("postChangePassword")]
     [ProducesResponseType<CurrentUserDto>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(401)]

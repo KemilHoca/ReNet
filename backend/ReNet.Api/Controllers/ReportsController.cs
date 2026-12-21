@@ -18,7 +18,7 @@ public class ReportsController : ControllerBase
     }
 
     /// <summary>Toplam hesap, tahsilat, borç ve kiralama sayısı.</summary>
-    [HttpGet("summary")]
+    [HttpGet("getSummary")]
     [ProducesResponseType<ReportSummaryDto>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     public async Task<ActionResult<ReportSummaryDto>> GetSummary([FromQuery] DateOnly? from, [FromQuery] DateOnly? to)
@@ -27,7 +27,7 @@ public class ReportsController : ControllerBase
     }
 
     /// <summary>Dönemlere göre hesap ve tahsilat. groupBy: daily, weekly, monthly.</summary>
-    [HttpGet("revenue")]
+    [HttpGet("getRevenue")]
     [ProducesResponseType<List<RevenuePointDto>>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     public async Task<ActionResult<List<RevenuePointDto>>> GetRevenue(
@@ -37,7 +37,7 @@ public class ReportsController : ControllerBase
     }
 
     /// <summary>Bilgisayar bazında süre, kiralama sayısı ve toplam hesap.</summary>
-    [HttpGet("computer-usage")]
+    [HttpGet("getComputerUsage")]
     [ProducesResponseType<List<ComputerUsageDto>>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     public async Task<ActionResult<List<ComputerUsageDto>>> GetComputerUsage(
@@ -47,7 +47,7 @@ public class ReportsController : ControllerBase
     }
 
     /// <summary>Müşteri bazında bütün açık borçlar.</summary>
-    [HttpGet("debts")]
+    [HttpGet("getDebts")]
     [ProducesResponseType<List<CustomerDebtDto>>(200)]
     public async Task<ActionResult<List<CustomerDebtDto>>> GetDebts()
     {

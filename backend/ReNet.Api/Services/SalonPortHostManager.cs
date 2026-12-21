@@ -9,7 +9,7 @@ namespace ReNet.Api.Services;
 /// Her salon portu için ayrı ve küçük bir Kestrel web sunucusu başlatır.
 /// Sunucular aynı süreçte çalışır, yalnızca localhost'u dinler ve hepsi aynı frontend/dist
 /// klasörünü sunar. Açılan sayfa, bulunduğu porttan hangi salona ait olduğunu API'ye sorar
-/// (GET /api/salons/resolve-port/{port}).
+/// (GET /api/salons/getResolvePort/{port}).
 /// </summary>
 public class SalonPortHostManager
 {

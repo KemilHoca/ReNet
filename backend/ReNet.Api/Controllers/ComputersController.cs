@@ -17,7 +17,7 @@ public class ComputersController : ControllerBase
     }
 
     /// <summary>Bilgisayarları durum ve açık kiralama bilgisiyle listeler.</summary>
-    [HttpGet]
+    [HttpGet("getComputers")]
     [ProducesResponseType<List<ComputerDto>>(200)]
     public async Task<ActionResult<List<ComputerDto>>> GetAll([FromQuery] long? salonId)
     {
@@ -25,7 +25,7 @@ public class ComputersController : ControllerBase
     }
 
     /// <summary>Tek bir bilgisayarı getirir.</summary>
-    [HttpGet("{id:long}")]
+    [HttpGet("{id:long}/getComputer")]
     [ProducesResponseType<ComputerDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<ComputerDto>> GetById(long id)
@@ -34,7 +34,7 @@ public class ComputersController : ControllerBase
     }
 
     /// <summary>Bilgisayar ekler. En az bir salon bulunmalıdır.</summary>
-    [HttpPost]
+    [HttpPost("postComputer")]
     [ProducesResponseType<ComputerDto>(201)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(404)]
@@ -46,7 +46,7 @@ public class ComputersController : ControllerBase
     }
 
     /// <summary>Donanım bilgilerini ve saatlik ücreti günceller.</summary>
-    [HttpPut("{id:long}")]
+    [HttpPut("{id:long}/putComputer")]
     [ProducesResponseType<ComputerDto>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(404)]
@@ -56,7 +56,7 @@ public class ComputersController : ControllerBase
     }
 
     /// <summary>Bilgisayarı arşivler; geçmiş kiralamaları korunur.</summary>
-    [HttpDelete("{id:long}")]
+    [HttpDelete("{id:long}/deleteComputer")]
     [ProducesResponseType(204)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -67,7 +67,7 @@ public class ComputersController : ControllerBase
     }
 
     /// <summary>Bilgisayarı başka salona taşır. Aktif kiralama varsa taşınamaz.</summary>
-    [HttpPut("{id:long}/move")]
+    [HttpPut("{id:long}/putMove")]
     [ProducesResponseType<ComputerDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -77,7 +77,7 @@ public class ComputersController : ControllerBase
     }
 
     /// <summary>Bir salondaki bilgisayarların sırasını kaydeder.</summary>
-    [HttpPut("reorder")]
+    [HttpPut("putReorder")]
     [ProducesResponseType(204)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -88,7 +88,7 @@ public class ComputersController : ControllerBase
     }
 
     /// <summary>Seçilen bilgisayarların saatlik ücretini tek işlemde günceller.</summary>
-    [HttpPut("bulk-price")]
+    [HttpPut("putBulkPrice")]
     [ProducesResponseType(204)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(404)]
@@ -99,7 +99,7 @@ public class ComputersController : ControllerBase
     }
 
     /// <summary>Bilgisayarın salon portundaki simülasyon adresini döndürür.</summary>
-    [HttpGet("{id:long}/simulation-url")]
+    [HttpGet("{id:long}/getSimulationUrl")]
     [ProducesResponseType<SimulationUrlDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<SimulationUrlDto>> GetSimulationUrl(long id)

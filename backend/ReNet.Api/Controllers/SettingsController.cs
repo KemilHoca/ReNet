@@ -17,7 +17,7 @@ public class SettingsController : ControllerBase
     }
 
     /// <summary>Sistem ayarlarını getirir.</summary>
-    [HttpGet]
+    [HttpGet("getSettings")]
     [ProducesResponseType<SettingsDto>(200)]
     public async Task<ActionResult<SettingsDto>> Get()
     {
@@ -25,7 +25,7 @@ public class SettingsController : ControllerBase
     }
 
     /// <summary>Varsayılan saatlik ücreti değiştirir. Var olan bilgisayarları etkilemez.</summary>
-    [HttpPut]
+    [HttpPut("putSettings")]
     [ProducesResponseType<SettingsDto>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     public async Task<ActionResult<SettingsDto>> Update(SettingsDto request)
