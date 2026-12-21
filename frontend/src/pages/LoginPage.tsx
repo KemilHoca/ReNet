@@ -1,10 +1,10 @@
-import { MonitorPlay } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { login } from '../api/authApi'
 import { getErrorMessage } from '../api/client'
 import { ChangePasswordForm } from '../components/ChangePasswordForm'
 import { Field } from '../components/Field'
 import { FormError } from '../components/FormError'
+import { Logo } from '../components/Logo'
 import { useAuth } from '../hooks/useAuth'
 
 /** Giriş ekranı. İlk şifre henüz değiştirilmediyse şifre değiştirme adımını gösterir. */
@@ -15,13 +15,9 @@ export function LoginPage() {
   return (
     <main className="login-page">
       <section className="card login-card">
-        <span className="brand-mark"><MonitorPlay size={22} /></span>
+        <Logo />
         <h1>{mustChangePassword ? 'Yeni şifrenizi belirleyin' : 'Yönetici girişi'}</h1>
-        <p className="muted">
-          {mustChangePassword
-            ? 'İlk girişte kurulum şifresini değiştirmek zorunludur.'
-            : 'ReNet'}
-        </p>
+        {mustChangePassword && <p className="muted">İlk girişte kurulum şifresini değiştirmek zorunludur.</p>}
         {mustChangePassword ? <ChangePasswordForm onChanged={setUser} /> : <LoginForm />}
       </section>
     </main>

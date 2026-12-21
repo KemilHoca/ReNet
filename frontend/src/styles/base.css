@@ -73,6 +73,12 @@ svg {
   flex-shrink: 0;
 }
 
+/* Yükseklik kullanıldığı yerde verilir; genişlik orantılı olur. */
+.logo {
+  display: block;
+  width: auto;
+}
+
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;

@@ -1,9 +1,10 @@
 import {
-  Armchair, ChartColumn, ClockFading, LayoutDashboard, LogOut, Monitor, MonitorPlay, Settings, UsersRound, Wallet,
+  Armchair, ChartColumn, ClockFading, LayoutDashboard, LogOut, Monitor, Settings, UsersRound, Wallet,
   type LucideIcon,
 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { Logo } from './Logo'
 
 interface NavItem {
   path: string
@@ -28,11 +29,9 @@ export function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="brand">
-        <span className="brand-mark"><MonitorPlay size={20} /></span>
-        <span>
-          <strong>ReNet</strong>
-          <small>İnternet Kafe Yönetimi</small>
-        </span>
+        <Logo className="brand-full" />
+        <Logo variant="icon" className="brand-icon" />
+        <small>İnternet Kafe Yönetimi</small>
       </div>
       <nav aria-label="Ana menü">
         {navItems.map((item) => (
