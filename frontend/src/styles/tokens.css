@@ -1,0 +1,84 @@
+/* Tasarım değişkenleri. Renkler burada tanımlanır; tema yalnızca bu değerleri değiştirir. */
+:root {
+  color-scheme: light;
+
+  --background: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --sidebar: #172033;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff4ff;
+  --on-primary: #ffffff;
+  --accent: #0f766e;
+  --text: #172033;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --status-in-use: #2563eb;
+  --status-paused: #d97706;
+  --status-off: #64748b;
+  --success: #16a34a;
+  --danger: #dc2626;
+
+  /* Yumuşak zemin üzerindeki durum metinleri (yeterli kontrast için daha koyu) */
+  --neutral-text: #475569;
+  --neutral-soft: #f1f5f9;
+  --warning-text: #92400e;
+  --warning-soft: #fffbeb;
+  --success-text: #166534;
+  --success-soft: #f0fdf4;
+  --danger-text: #b91c1c;
+  --danger-soft: #fef2f2;
+
+  --chart-billed: #2563eb;
+  --chart-collected: #0d9488;
+
+  --radius: 13px;
+  --radius-control: 9px;
+  --shadow: 0 1px 2px rgb(23 32 51 / 5%);
+  --shadow-raised: 0 12px 32px rgb(23 32 51 / 16%);
+  --transition: 160ms ease;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --background: #0b1220;
+  --surface: #111c2e;
+  --surface-soft: #0f192a;
+  --surface-hover: #18263b;
+  --sidebar: #08111f;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-soft: #172a47;
+  --on-primary: #08111f;
+  --accent: #2dd4bf;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --border: #263449;
+  --border-strong: #3a4b64;
+
+  --status-in-use: #60a5fa;
+  --status-paused: #f59e0b;
+  --status-off: #94a3b8;
+  --success: #4ade80;
+  --danger: #f87171;
+
+  --neutral-text: #cbd5e1;
+  --neutral-soft: #1b293e;
+  --warning-text: #fcd34d;
+  --warning-soft: #2c2413;
+  --success-text: #86efac;
+  --success-soft: #12291f;
+  --danger-text: #fca5a5;
+  --danger-soft: #301a22;
+
+  --chart-billed: #3b82f6;
+  --chart-collected: #0d9488;
+
+  --shadow: none;
+  --shadow-raised: 0 12px 32px rgb(0 0 0 / 45%);
+}

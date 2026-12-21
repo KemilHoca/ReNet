@@ -49,13 +49,14 @@ public class ReportRepository
         return (decimal)total!;
     }
 
-    /// <summary>unit: "day", "week" veya "month". Dönemler Türkiye saatine göre ayrılır.</summary>
+    /// <summary>
+    /// unit: "day", "week" veya "month". Dönemler Türkiye saatine göre ayrılır.
+    /// Hareket olmayan dönemler de sıfır değerle döner; böylece grafikte boşluk atlanmaz.
+    /// </summary>
     public Task<List<RevenuePointDto>> GetRevenueAsync(DateTime startUtc, DateTime endUtc, string unit)
     {
         const string sql = """
-            SELECT period::date AS period,
-                   sum(billed) AS billed, sum(cash) AS cash, sum(card) AS card
-            FROM (
+            WITH movements AS (
                 SELECT date_trunc(@unit, ended_at AT TIME ZONE 'Europe/Istanbul') AS period,
                        total_amount AS billed, 0::numeric AS cash, 0::numeric AS card
                 FROM rentals
@@ -67,9 +68,20 @@ public class ReportRepository
                        CASE WHEN method = 'Card' THEN total_amount ELSE 0 END
                 FROM payments
                 WHERE paid_at >= @start AND paid_at < @end
-            ) movements
-            GROUP BY period
-            ORDER BY period
+            ), periods AS (
+                SELECT generate_series(
+                    date_trunc(@unit, @start AT TIME ZONE 'Europe/Istanbul'),
+                    (@end AT TIME ZONE 'Europe/Istanbul') - interval '1 second',
+                    ('1 ' || @unit)::interval) AS period
+            )
+            SELECT p.period::date AS period,
+                   coalesce(sum(m.billed), 0) AS billed,
+                   coalesce(sum(m.cash), 0) AS cash,
+                   coalesce(sum(m.card), 0) AS card
+            FROM periods p
+            LEFT JOIN movements m ON m.period = p.period
+            GROUP BY p.period
+            ORDER BY p.period
             """;
         return _database.QueryAsync(
             sql,
