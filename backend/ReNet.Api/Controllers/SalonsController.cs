@@ -17,7 +17,7 @@ public class SalonsController : ControllerBase
     }
 
     /// <summary>Aktif salonları listeler.</summary>
-    [HttpGet]
+    [HttpGet("getSalons")]
     [ProducesResponseType<List<SalonDto>>(200)]
     public async Task<ActionResult<List<SalonDto>>> GetAll()
     {
@@ -25,7 +25,7 @@ public class SalonsController : ControllerBase
     }
 
     /// <summary>Tek bir salonu getirir.</summary>
-    [HttpGet("{id:long}")]
+    [HttpGet("{id:long}/getSalon")]
     [ProducesResponseType<SalonDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<SalonDto>> GetById(long id)
@@ -34,7 +34,7 @@ public class SalonsController : ControllerBase
     }
 
     /// <summary>Bir portun hangi salona ait olduğunu bulur. Simülasyon ekranı kullanır.</summary>
-    [HttpGet("resolve-port/{port:int}")]
+    [HttpGet("getResolvePort/{port:int}")]
     [ProducesResponseType<SalonDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<SalonDto>> ResolvePort(int port)
@@ -43,7 +43,7 @@ public class SalonsController : ControllerBase
     }
 
     /// <summary>Salon oluşturur ve portunu gerçekten dinlemeye başlar.</summary>
-    [HttpPost]
+    [HttpPost("postSalon")]
     [ProducesResponseType<SalonDto>(201)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -54,7 +54,7 @@ public class SalonsController : ControllerBase
     }
 
     /// <summary>Salonu günceller. Port değişirse eski port kapanır, yenisi açılır.</summary>
-    [HttpPut("{id:long}")]
+    [HttpPut("{id:long}/putSalon")]
     [ProducesResponseType<SalonDto>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(404)]
@@ -65,7 +65,7 @@ public class SalonsController : ControllerBase
     }
 
     /// <summary>Boş salonu arşivler ve portunu kapatır.</summary>
-    [HttpDelete("{id:long}")]
+    [HttpDelete("{id:long}/deleteSalon")]
     [ProducesResponseType(204)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -76,7 +76,7 @@ public class SalonsController : ControllerBase
     }
 
     /// <summary>Kapalı kalmış salon portunu yeniden açmayı dener.</summary>
-    [HttpPost("{id:long}/start-host")]
+    [HttpPost("{id:long}/postStartHost")]
     [ProducesResponseType<SalonDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]

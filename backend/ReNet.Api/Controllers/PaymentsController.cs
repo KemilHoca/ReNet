@@ -18,7 +18,7 @@ public class PaymentsController : ControllerBase
     }
 
     /// <summary>Tahsilat hareketlerini yeniden eskiye doğru sayfalar.</summary>
-    [HttpGet]
+    [HttpGet("getPayments")]
     [ProducesResponseType<PagedResult<PaymentDto>>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     public async Task<ActionResult<PagedResult<PaymentDto>>> GetPage(
@@ -29,7 +29,7 @@ public class PaymentsController : ControllerBase
     }
 
     /// <summary>Tek bir ödemeyi, kapattığı kiralamalarla birlikte getirir.</summary>
-    [HttpGet("{id:long}")]
+    [HttpGet("{id:long}/getPayment")]
     [ProducesResponseType<PaymentDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<PaymentDto>> GetById(long id)
@@ -38,7 +38,7 @@ public class PaymentsController : ControllerBase
     }
 
     /// <summary>Biten oturumu nakit, kart veya borç olarak kapatır; bilgisayar kapanır.</summary>
-    [HttpPost("collect")]
+    [HttpPost("postCollect")]
     [ProducesResponseType<SettlementResultDto>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(404)]
@@ -49,7 +49,7 @@ public class PaymentsController : ControllerBase
     }
 
     /// <summary>Müşterinin seçilen veya bütün borçlarını tek ödemeyle kapatır.</summary>
-    [HttpPost("collect-debts")]
+    [HttpPost("postCollectDebts")]
     [ProducesResponseType<PaymentDto>(201)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(409)]

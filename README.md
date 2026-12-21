@@ -63,6 +63,18 @@ VIP Salonu      http://localhost:5203 ─┘
 
 **Ücret formülü:** `saatlik ücret × kullanılan saniye ÷ 3600`. Örnek: 60 TL/saat × 630 saniye ÷ 3600 = 10,50 TL. Saatlik ücret kiralama başlarken kayda kopyalanır; sonraki fiyat değişikliği süren kiralamayı etkilemez.
 
+**API adresleri:** Her adres, istek türü ile yaptığı işin adıyla biter. Böylece adres tek başına okunduğunda da ne yaptığı anlaşılır.
+
+| İstek | Yaptığı iş |
+| --- | --- |
+| `GET /api/rentals/getRentals` | Kiralama geçmişini listeler |
+| `GET /api/rentals/{id}/getLive` | Kiralamanın anlık süresini ve ücretini verir |
+| `POST /api/rentals/{id}/postLock` | Bilgisayarı kilitler |
+| `PUT /api/computers/{id}/putMove` | Bilgisayarı başka salona taşır |
+| `DELETE /api/customers/{id}/deleteCustomer` | Müşteriyi siler |
+
+Bütün adresler ve açıklamaları http://localhost:5050/swagger sayfasındadır.
+
 ## 4. Klasör yapısı
 
 ```text
@@ -85,6 +97,7 @@ frontend/src/
   styles/       Tasarım değişkenleri ve CSS
   types/ utils/ Tipler ve yardımcı fonksiyonlar
 docs/logo/      Logo dosyaları (açık ve koyu zemin için)
+docs/sunum/     Proje sunumu (PowerPoint)
 scripts/
   api-test.mjs  Çalışan API'yi sınayan betik
 ```

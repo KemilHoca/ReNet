@@ -19,7 +19,7 @@ public class DashboardController : ControllerBase
     }
 
     /// <summary>Bilgisayar sayıları, salon dağılımı ve günlük finans özeti.</summary>
-    [HttpGet("summary")]
+    [HttpGet("getSummary")]
     [ProducesResponseType<DashboardSummaryDto>(200)]
     public async Task<ActionResult<DashboardSummaryDto>> GetSummary()
     {
@@ -27,7 +27,7 @@ public class DashboardController : ControllerBase
     }
 
     /// <summary>Bitmemiş kiralamalar, geçen süre ve anlık ücretle birlikte.</summary>
-    [HttpGet("active-rentals")]
+    [HttpGet("getActiveRentals")]
     [ProducesResponseType<List<RentalDto>>(200)]
     public async Task<ActionResult<List<RentalDto>>> GetActiveRentals()
     {

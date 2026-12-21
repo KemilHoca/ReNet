@@ -19,7 +19,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Kiralama geçmişini yeniden eskiye doğru sayfalar.</summary>
-    [HttpGet]
+    [HttpGet("getRentals")]
     [ProducesResponseType<PagedResult<RentalDto>>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     public async Task<ActionResult<PagedResult<RentalDto>>> GetPage(
@@ -32,7 +32,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Süren, duraklatılmış ve tahsilat bekleyen kiralamalar.</summary>
-    [HttpGet("active")]
+    [HttpGet("getActive")]
     [ProducesResponseType<List<RentalDto>>(200)]
     public async Task<ActionResult<List<RentalDto>>> GetActive()
     {
@@ -40,7 +40,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Tek bir kiralamayı getirir.</summary>
-    [HttpGet("{id:long}")]
+    [HttpGet("{id:long}/getRental")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<RentalDto>> GetById(long id)
@@ -49,7 +49,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Kiralamanın o andaki süresi ve ücreti.</summary>
-    [HttpGet("{id:long}/live")]
+    [HttpGet("{id:long}/getLive")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<RentalDto>> GetLive(long id)
@@ -58,7 +58,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Müşteriyi bilgisayara atar ve süreyi başlatır.</summary>
-    [HttpPost("start")]
+    [HttpPost("postStart")]
     [ProducesResponseType<RentalDto>(201)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(404)]
@@ -70,7 +70,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Kiralamayı ücretsiz iptal eder.</summary>
-    [HttpPost("{id:long}/cancel")]
+    [HttpPost("{id:long}/postCancel")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -80,7 +80,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Süreyi ve ücreti durdurur.</summary>
-    [HttpPost("{id:long}/pause")]
+    [HttpPost("{id:long}/postPause")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -90,7 +90,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Duraklatılan süreyi kaldığı yerden sürdürür.</summary>
-    [HttpPost("{id:long}/resume")]
+    [HttpPost("{id:long}/postResume")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -100,7 +100,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Süreyi bitirir ve kesin tutarı hesaplar. Ardından tahsilat yapılmalıdır.</summary>
-    [HttpPost("{id:long}/complete")]
+    [HttpPost("{id:long}/postComplete")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -110,7 +110,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Kilit ekranını açar. Süre ve ücret işlemeye devam eder.</summary>
-    [HttpPost("{id:long}/lock")]
+    [HttpPost("{id:long}/postLock")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -120,7 +120,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Kilit ekranını kapatır.</summary>
-    [HttpPost("{id:long}/unlock")]
+    [HttpPost("{id:long}/postUnlock")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -130,7 +130,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Bilgisayarı yeniden başlatır (masaüstüne döner). Süreyi etkilemez.</summary>
-    [HttpPost("{id:long}/restart")]
+    [HttpPost("{id:long}/postRestart")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -140,7 +140,7 @@ public class RentalsController : ControllerBase
     }
 
     /// <summary>Simülasyondaki "Kapat" düğmesi. complete ile aynı işi yapar.</summary>
-    [HttpPost("{id:long}/shutdown")]
+    [HttpPost("{id:long}/postShutdown")]
     [ProducesResponseType<RentalDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]

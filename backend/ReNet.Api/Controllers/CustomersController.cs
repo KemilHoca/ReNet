@@ -18,7 +18,7 @@ public class CustomersController : ControllerBase
     }
 
     /// <summary>Müşterileri listeler; search isim ve telefonda arar.</summary>
-    [HttpGet]
+    [HttpGet("getCustomers")]
     [ProducesResponseType<List<CustomerDto>>(200)]
     public async Task<ActionResult<List<CustomerDto>>> Search([FromQuery] string? search)
     {
@@ -26,7 +26,7 @@ public class CustomersController : ControllerBase
     }
 
     /// <summary>Tek bir müşteriyi getirir.</summary>
-    [HttpGet("{id:long}")]
+    [HttpGet("{id:long}/getCustomer")]
     [ProducesResponseType<CustomerDto>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<CustomerDto>> GetById(long id)
@@ -35,7 +35,7 @@ public class CustomersController : ControllerBase
     }
 
     /// <summary>Aynı ad, soyad ve telefona sahip kayıtları döndürür; yoksa boş liste.</summary>
-    [HttpGet("check-duplicate")]
+    [HttpGet("getCheckDuplicate")]
     [ProducesResponseType<List<CustomerDto>>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     public async Task<ActionResult<List<CustomerDto>>> CheckDuplicate(
@@ -45,7 +45,7 @@ public class CustomersController : ControllerBase
     }
 
     /// <summary>Müşteri ekler. Mükerrer kayıtta allowDuplicate gönderilmezse 409 döner.</summary>
-    [HttpPost]
+    [HttpPost("postCustomer")]
     [ProducesResponseType<CustomerDto>(201)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -56,7 +56,7 @@ public class CustomersController : ControllerBase
     }
 
     /// <summary>Müşteri bilgilerini günceller. Eski kiralamalardaki isim değişmez.</summary>
-    [HttpPut("{id:long}")]
+    [HttpPut("{id:long}/putCustomer")]
     [ProducesResponseType<CustomerDto>(200)]
     [ProducesResponseType<ErrorResponse>(400)]
     [ProducesResponseType<ErrorResponse>(404)]
@@ -66,7 +66,7 @@ public class CustomersController : ControllerBase
     }
 
     /// <summary>Geçmişi yoksa siler, varsa arşivler. Borçlu müşteri silinemez.</summary>
-    [HttpDelete("{id:long}")]
+    [HttpDelete("{id:long}/deleteCustomer")]
     [ProducesResponseType(204)]
     [ProducesResponseType<ErrorResponse>(404)]
     [ProducesResponseType<ErrorResponse>(409)]
@@ -77,7 +77,7 @@ public class CustomersController : ControllerBase
     }
 
     /// <summary>Müşterinin bütün kiralama geçmişi.</summary>
-    [HttpGet("{id:long}/rentals")]
+    [HttpGet("{id:long}/getRentals")]
     [ProducesResponseType<List<RentalDto>>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<List<RentalDto>>> GetRentals(long id)
@@ -86,7 +86,7 @@ public class CustomersController : ControllerBase
     }
 
     /// <summary>Müşterinin ödenmemiş borçları.</summary>
-    [HttpGet("{id:long}/debts")]
+    [HttpGet("{id:long}/getDebts")]
     [ProducesResponseType<List<RentalDto>>(200)]
     [ProducesResponseType<ErrorResponse>(404)]
     public async Task<ActionResult<List<RentalDto>>> GetDebts(long id)
