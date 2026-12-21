@@ -97,7 +97,6 @@ frontend/src/
   styles/       Tasarım değişkenleri ve CSS
   types/ utils/ Tipler ve yardımcı fonksiyonlar
 docs/logo/      Logo dosyaları (açık ve koyu zemin için)
-docs/sunum/     Proje sunumu (PowerPoint)
 scripts/
   api-test.mjs  Çalışan API'yi sınayan betik
 ```
