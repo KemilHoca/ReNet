@@ -1,0 +1,26 @@
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+
+# Node / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Gizli bilgiler
+.env
+.env.local
+.env.*.local
+appsettings.Local.json
+secrets.json
+
+# IDE ve işletim sistemi
+.vs/
+.idea/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+*.log
