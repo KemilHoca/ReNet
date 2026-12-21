@@ -11,7 +11,7 @@ export class ApiError extends Error {
 }
 
 /** Oturum süresi dolduğunda AuthProvider'a haber vermek için kullanılan olay */
-export const UNAUTHORIZED_EVENT = 'internet-cafe:unauthorized'
+export const UNAUTHORIZED_EVENT = 'renet:unauthorized'
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
 

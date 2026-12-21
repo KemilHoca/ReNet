@@ -30,8 +30,8 @@ export function Sidebar() {
       <div className="brand">
         <span className="brand-mark"><MonitorPlay size={20} /></span>
         <span>
-          <strong>Internet Cafe</strong>
-          <small>Yönetim Sistemi</small>
+          <strong>ReNet</strong>
+          <small>İnternet Kafe Yönetimi</small>
         </span>
       </div>
       <nav aria-label="Ana menü">

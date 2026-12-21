@@ -20,7 +20,7 @@ export function LoginPage() {
         <p className="muted">
           {mustChangePassword
             ? 'İlk girişte kurulum şifresini değiştirmek zorunludur.'
-            : 'Internet Cafe Management System'}
+            : 'ReNet'}
         </p>
         {mustChangePassword ? <ChangePasswordForm onChanged={setUser} /> : <LoginForm />}
       </section>
