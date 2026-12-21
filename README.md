@@ -97,12 +97,12 @@ scripts/
 
 ## 6. Supabase kurulumu
 
-1. Supabase panelinde bir proje oluşturun ve veritabanı şifresini saklayın.
-2. Projede **Connect** düğmesine basıp bağlantı bilgilerini açın. IPv4 ağlarda **Session pooler** seçeneğini kullanın.
-3. Host, port, kullanıcı adı ve veritabanı adını **ekrandan kopyalayarak** aşağıdaki komuttaki yerlere yazın. Tahmin etmeyin; her projede farklıdır.
+1. Supabase panelinde bir proje oluşturun ve veritabanı şifresini saklayın. Şifrede yalnızca harf ve rakam kullanın; `;` ve tırnak gibi işaretler aşağıdaki komutu bozabilir.
+2. Projede **Connect** düğmesine basın, **Direct (Connection string)** bölümünde **Session pooler** yöntemini seçin. Bu yöntem IPv4 ağlarda da çalışır. Port `5432`, veritabanı adı `postgres` olmalıdır; ekranda farklıysa komutta da değiştirin.
+3. Proje klasöründe aşağıdaki komutu çalıştırın. Sırayla host, kullanıcı adı ve şifre sorar. Host ile kullanıcı adını **ekrandan kopyalayın**, tahmin etmeyin; her projede farklıdır.
 
 ```powershell
-dotnet user-secrets set "ConnectionStrings:Default" "Host=HOST;Port=PORT;Database=VERITABANI;Username=KULLANICI;Password=SIFRE;SSL Mode=Require" --project backend/ReNet.Api
+$h = Read-Host "Host"; $u = Read-Host "Kullanici adi"; $p = Read-Host "Veritabani sifresi"; dotnet user-secrets set "ConnectionStrings:Default" "Host=$h;Port=5432;Database=postgres;Username=$u;Password=$p;SSL Mode=Require" --project backend/ReNet.Api
 ```
 
 Bilgi .NET User Secrets içinde, proje klasörünün dışında saklanır ve GitHub'a gitmez. Bağlantı bilgisini `appsettings.json` veya frontend dosyalarına yazmayın.
@@ -140,6 +140,8 @@ Yönetim panelini ikinci bir terminalde başlatın:
 ```powershell
 npm --prefix frontend run dev
 ```
+
+Uygulama açıkken iki terminal de açık kalmalıdır. Durdurmak için her birinde `Ctrl+C` tuşlarına basın.
 
 | Adres | İçerik |
 | --- | --- |
@@ -199,6 +201,7 @@ node scripts/api-test.mjs YONETICI_SIFRESI
 ## 13. Bilinen sınırlamalar
 
 - Uygulama tek bilgisayarda çalışmak üzere tasarlandı. Portlar yalnızca `localhost` üzerinden açılır, ağdaki başka cihazlardan erişilemez.
+- Veritabanı bulutta olduğu için internet bağlantısı gerekir. Supabase'in ücretsiz planı uzun süre kullanılmayan projeleri duraklatabilir; bu durumda projeyi Supabase panelinden yeniden başlatın.
 - Tek yönetici hesabı vardır; "şifremi unuttum" akışı yoktur.
 - Kısmi ödeme, iade ve tahsilat silme yoktur.
 - Kiralama, Backend kapalıyken de sürüyor sayılır; süre başlangıç zamanından hesaplanır.
