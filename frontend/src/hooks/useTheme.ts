@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
-const STORAGE_KEY = 'internet-cafe-theme'
+const STORAGE_KEY = 'renet-theme'
 
 function readSavedTheme(): Theme {
   return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'

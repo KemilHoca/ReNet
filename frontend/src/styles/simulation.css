@@ -30,6 +30,7 @@
 
 /* ---------------------------------------------------------------- Mesaj ekranı ve salon ana sayfası */
 .sim-message {
+  position: relative;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -40,11 +41,13 @@
 }
 
 .sim-message > svg { color: #64748b; }
+.sim-message > .logo { position: absolute; top: 40px; left: 50%; height: 38px; color: #ffffff; transform: translateX(-50%); }
 .sim-message h1 { font-size: 23px; }
 .sim-message p { max-width: 460px; color: #94a3b8; }
 .sim-message-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
 
 .salon-home { padding: 7vh 24px; background: #0b1730; text-align: center; }
+.salon-home .logo { height: 46px; margin: 0 auto 28px; }
 .salon-home header p { margin: 4px 0 34px; color: #a5b4cf; }
 .salon-home-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 

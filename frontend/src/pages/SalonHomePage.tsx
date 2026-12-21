@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { getSalonComputers } from '../api/computersApi'
 import { getSalonByPort } from '../api/salonsApi'
 import { LoadingState } from '../components/DataStates'
+import { Logo } from '../components/Logo'
 import { useApiData } from '../hooks/useApiData'
 import { SimulationMessage } from '../simulation/SimulationMessage'
 import { computerStatusLabels } from '../utils/labels'
@@ -24,6 +25,7 @@ export function SalonHomePage() {
   return (
     <main className="salon-home">
       <header>
+        <Logo />
         <h1>{data.salon.name}</h1>
         <p>{data.salon.salonType} · {data.salon.address}</p>
       </header>

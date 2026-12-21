@@ -1,4 +1,11 @@
-# Internet Cafe Management System
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/renet-stacked-dark.svg">
+    <img src="docs/logo/renet-stacked-light.svg" alt="ReNet logosu" width="180">
+  </picture>
+</p>
+
+# ReNet
 
 İnternet kafedeki salonları, bilgisayarları, müşterileri, kiralamaları ve ödemeleri tek ekrandan yöneten web uygulaması. Bilgisayarlar gerçek değildir: her biri, bağlı olduğu salonun localhost portunda açılan Windows 11 benzeri bir simülasyon ekranıdır.
 
@@ -60,14 +67,14 @@ VIP Salonu      http://localhost:5203 ─┘
 
 ```text
 backend/
-  InternetCafe.Api/
+  ReNet.Api/
     Controllers/    API uç noktaları
     Services/       İş kuralları, ücret hesabı, salon portları
     Repositories/   SQL sorguları
     Models/ DTOs/   Veri sınıfları
     Middleware/     Hata yönetimi ve istek kaynağı denetimi
     Database/       01_schema.sql, 02_seed.sql
-  InternetCafe.Tests/   xUnit testleri
+  ReNet.Tests/   xUnit testleri
 frontend/src/
   api/          Backend istekleri
   components/   Ortak arayüz parçaları
@@ -77,6 +84,7 @@ frontend/src/
   simulation/   Sanal bilgisayar ekranı
   styles/       Tasarım değişkenleri ve CSS
   types/ utils/ Tipler ve yardımcı fonksiyonlar
+docs/logo/      Logo dosyaları (açık ve koyu zemin için)
 scripts/
   api-test.mjs  Çalışan API'yi sınayan betik
 ```
@@ -94,7 +102,7 @@ scripts/
 3. Host, port, kullanıcı adı ve veritabanı adını **ekrandan kopyalayarak** aşağıdaki komuttaki yerlere yazın. Tahmin etmeyin; her projede farklıdır.
 
 ```powershell
-dotnet user-secrets set "ConnectionStrings:Default" "Host=HOST;Port=PORT;Database=VERITABANI;Username=KULLANICI;Password=SIFRE;SSL Mode=Require" --project backend/InternetCafe.Api
+dotnet user-secrets set "ConnectionStrings:Default" "Host=HOST;Port=PORT;Database=VERITABANI;Username=KULLANICI;Password=SIFRE;SSL Mode=Require" --project backend/ReNet.Api
 ```
 
 Bilgi .NET User Secrets içinde, proje klasörünün dışında saklanır ve GitHub'a gitmez. Bağlantı bilgisini `appsettings.json` veya frontend dosyalarına yazmayın.
@@ -102,7 +110,7 @@ Bilgi .NET User Secrets içinde, proje klasörünün dışında saklanır ve Git
 ## 7. SQL dosyalarını çalıştırma
 
 ```powershell
-dotnet run --project backend/InternetCafe.Api -- --init-db
+dotnet run --project backend/ReNet.Api -- --init-db
 ```
 
 Bu komut sırasıyla `01_schema.sql` (tablolar) ve `02_seed.sql` (3 salon, 10 bilgisayar, örnek müşteriler) dosyalarını çalıştırır. Yeniden çalıştırmak kayıtları çoğaltmaz.
@@ -124,7 +132,7 @@ npm --prefix frontend run build
 Backend'i bir terminalde başlatın:
 
 ```powershell
-dotnet run --project backend/InternetCafe.Api
+dotnet run --project backend/ReNet.Api
 ```
 
 Yönetim panelini ikinci bir terminalde başlatın:
@@ -161,7 +169,7 @@ Bu şifre yalnızca kurulum içindir. İlk girişte en az 8 karakterli yeni bir 
 Süre ve ücret hesabı dahil birim testleri:
 
 ```powershell
-dotnet test backend/InternetCafe.sln
+dotnet test backend/ReNet.sln
 ```
 
 Frontend tip denetimi ve derleme:

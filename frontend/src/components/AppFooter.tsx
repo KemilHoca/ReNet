@@ -1,3 +1,3 @@
 export function AppFooter() {
-  return <footer className="app-footer">Internet Cafe Management System · Süre ve ücretler sunucuda hesaplanır.</footer>
+  return <footer className="app-footer">ReNet · Süre ve ücretler sunucuda hesaplanır.</footer>
 }
