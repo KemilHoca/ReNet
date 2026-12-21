@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.sln text eol=crlf
+*.ico binary
+*.webp binary
